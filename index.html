@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postre Nube - Una Delicia Celestial</title>
+      <link rel="icon" type="image/png" href="https://thumbs.dreamstime.com/b/icono-del-caramelo-de-algod%C3%B3n-nube-az%C3%BAcar-en-el-palillo-aislado-134976008.jpg">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #FFF8F9; /* Rosa muy bajo */
+            color: #4A4A4A;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            animation: fadeInDown 1s;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            font-weight: 700;
+            color: #D988B9; /* Rosa más oscuro */
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #4A4A4A;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #D988B9;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 90vh;
+            padding: 20px 0;
+            animation: fadeInUp 1s;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding-right: 50px;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            color: #B97A95; /* Rosa medio */
+            margin: 0 0 10px 0;
+            line-height: 1.1;
+        }
+
+        .hero-text p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .hero-image img:hover {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        /* --- About Section --- */
+        .about {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3em;
+    color: #B97A95;
+    margin-bottom: 20px;
+}
+
+.about p {
+    font-size: 1.1em;
+    max-width: 800px;
+    margin: 0 auto 50px auto; /* Más espacio inferior */
+    line-height: 1.6;
+}
+
+/* LA MAGIA ESTÁ AQUÍ */
+.ingredients {
+    display: flex; /* Usamos flexbox para alinear */
+    justify-content: center;
+    gap: 35px; /* Aumentamos el espacio entre tarjetas */
+    width: 100%; /* El contenedor de tarjetas ocupa todo el ancho */
+    flex-wrap: wrap; /* Permite que las tarjetas se reorganicen en pantallas pequeñas */
+}
+
+.ingredient-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    
+    /* ¡ESTA ES LA LÍNEA CLAVE! */
+    flex: 1; /* Ordena a la tarjeta que "crezca" y ocupe el espacio disponible */
+    
+    /* Establecemos un ancho mínimo para que no se vea mal en pantallas muy pequeñas */
+    min-width: 300px; 
+}
+
+.ingredient-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 12px V30px rgba(0,0,0,0.12);
+}
+
+.ingredient-card img {
+    width: 100%; /* La imagen siempre ocupará el 100% del ancho de la tarjeta */
+    
+    /* ¡CAMBIO IMPORTANTE! */
+    /* Usamos aspect-ratio en vez de una altura fija. */
+    /* Esto evita que la imagen se deforme al hacerse más ancha. */
+    aspect-ratio: 16 / 10; 
+    
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.ingredient-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: #D988B9;
+    margin: 0;
+    font-size: 1.6em; /* Título aún más grande para que coincida */
+}
+
+        /* --- Event Section --- */
+        .event {
+            background-color: #F7E8EE; /* Rosa un poco más subido */
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .event-content {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .event h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            color: #B97A95;
+            margin-bottom: 15px;
+        }
+
+        .event p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .event-date {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #D988B9;
+            border: 2px dashed #D988B9;
+            padding: 15px 30px;
+            display: inline-block;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        #countdown {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #4A4A4A;
+        }
+        
+        /* --- Gallery Section --- */
+        .gallery {
+            padding: 80px 0;
+        }
+        
+        .gallery h2 {
+             font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            color: #B97A95;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #D988B9;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .reveal {
+            position: relative;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: 1s all ease;
+        }
+
+        .reveal.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="container">
+        <div class="logo">Nube</div>
+        <nav>
+            <a href="#about">Sobre Nube</a>
+            <a href="#event">Evento</a>
+            <a href="#gallery">Galería</a>
+        </nav>
+    </header>
+
+    <section class="hero container">
+        <div class="hero-text">
+            <h1>El Sabor de los Sueños.</h1>
+            <p>Descubre "Nube", un postre celestial hecho con la más suave gelatina, leche condensada y un toque de crema de leche. ¡Una experiencia que te elevará!</p>
+        </div>
+        <div class="hero-image">
+            <!-- REEMPLAZA esta URL con una imagen de tu postre -->
+            <img src="https://media.istockphoto.com/id/1296640666/es/foto/fondo-de-lana-de-algod%C3%B3n-rosa.jpg?b=1&s=612x612&w=0&k=20&c=KF9eknZUjQcedRh4HcS5wVdHOP8w5-Ns8asGgfx7PPg=">
+        </div>
+    </section>
+
+    <section id="about" class="about container reveal">
+    <h2>La Magia de lo Simple</h2>
+    <p>En "Nube" creemos que los mejores postres nacen de ingredientes puros y de alta calidad. Por eso, hemos perfeccionado una receta que combina tres simples elementos para crear una textura y sabor inolvidables.</p>
+    <div class="ingredients">
+        <div class="ingredient-card">
+             <!-- He usado un icono más genérico y limpio, puedes cambiarlo -->
+            <img src="https://i.ytimg.com/vi/CzqZERU5VpI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCT2-ee8p-Je2pTo6HtcyRKfcVFgA" alt="Gelatina">
+            <h3>Gelatina Suave</h3>
+        </div>
+        <div class="ingredient-card">
+             <!-- Imagen de Leche Condensada -->
+            <img src="https://media.istockphoto.com/id/1917705758/es/foto/fresh-condensed-milk-in-the-bowl.jpg?b=1&s=612x612&w=0&k=20&c=e3hjfd_lfh6dqW37djNCMz3G2zQtfNbLOc7Wvqt9FRM=" alt="Leche Condensada" height="208px" width="500px">
+            <h3>Leche Condensada</h3>
+        </div>
+        <div class="ingredient-card">
+             <!-- Imagen de Crema de Leche -->
+             <img src="https://www.recetasnestle.com.ec/sites/default/files/2023-10/postre-crema-helada-receta-con-crema-de-leche.jpg" alt="Crema de Leche">
+            <h3>Crema de Leche</h3>
+        </div>
+    </div>
+</section>
+        </div>
+    </section>
+
+    <section id="event" class="event reveal">
+        <div class="container event-content">
+            <h2>¡Estás Invitado!</h2>
+            <p>Acompáñanos en nuestro exclusivo evento de lanzamiento en la Unidad Educativa Fiscomisional "Juan XXIII", y sé el primero en probar la magia.</p>
+            <div class="event-date">4 de Septiembre</div>
+            <div id="countdown"></div>
+        </div>
+    </section>
+    
+    <section id="gallery" class="gallery container reveal">
+        <h2>Un Vistazo al Cielo</h2>
+        <div class="gallery-grid">
+             <!-- REEMPLAZA estas URLs con imágenes de tu postre -->
+            <img src="https://images.pexels.com/photos/6550713/pexels-photo-6550713.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="Postre Nube vista 1">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8Wi9axhfQFUI5xsdsgp3g-GIQXqupd5o5XAuTZA3C1cLB-LcvVjnggUQCN4wJ9rKhDxs&usqp=CAU" alt="Postre Nube vista 2">
+            <img src="https://e00-telva.uecdn.es/apps/cocina/imagenes/recetas/postres/copa_mascarpone_frutosrojos.jpg" alt="Postre Nube vista 3">
+             <img src="https://cdn3.myrealfood.app/recipes%2FGutASt2q1IizRU4yhsCu%2Fmain.jpg?alt=media&token=20b2ded5-ee97-48ff-97d1-9ae0ba802c2e" alt="Postre Nube vista 4">
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Postre Nube. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // --- Countdown Timer ---
+        const countdownElement = document.getElementById('countdown');
+        // OJO: Los meses en JavaScript son de 0 a 11, así que 8 es Septiembre.
+        const eventDate = new Date('2025-09-04T00:00:00').getTime();
+
+        const countdownFunction = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownElement.innerHTML = `Faltan: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+            if (distance < 0) {
+                clearInterval(countdownFunction);
+                countdownElement.innerHTML = "¡El gran día ha llegado!";
+            }
+        }, 1000);
+
+        // --- Scroll Animations ---
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                } else {
+                    reveals[i].classList.remove('active');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', reveal);
+        
+        // --- Smooth Scrolling for Nav Links ---
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

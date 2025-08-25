@@ -1,0 +1,254 @@
+/* --- Estilos Generales --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #FFF8F9; /* Rosa muy bajo */
+    color: #4A4A4A;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Header --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    animation: fadeInDown 1s ease-out;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2em;
+    font-weight: 700;
+    color: #D988B9; /* Rosa más oscuro */
+}
+
+nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: #4A4A4A;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #D988B9;
+}
+
+/* --- Sección Principal (Hero) --- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 80vh;
+    padding: 40px 0;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-text {
+    flex: 1;
+    padding-right: 50px;
+}
+
+.hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4em;
+    color: #B97A95; /* Rosa medio */
+    margin: 0 0 10px 0;
+    line-height: 1.1;
+}
+
+.hero-text p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    flex: 1;
+    text-align: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    border-radius: 50%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.5s ease-in-out;
+}
+
+.hero-image img:hover {
+    transform: scale(1.05) rotate(3deg);
+}
+
+/* --- Sección "Sobre Nube" --- */
+.about {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3em;
+    color: #B97A95;
+    margin-bottom: 20px;
+}
+
+.about p {
+    font-size: 1.1em;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+    line-height: 1.6;
+}
+
+.ingredient-card {
+    background: #ffffff;
+    border-radius: 20px; /* Aumentado para un look más suave */
+    padding: 25px;
+    width: 320px; /* CAMBIADO: Tarjeta mucho más ancha */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08); /* Sombra más pronunciada */
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ingredient-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.ingredient-card img {
+    width: 500%;  /* CAMBIADO: La imagen ocupará todo el ancho de la tarjeta */
+    height: 250px; /* CAMBIADO: Una altura significativamente mayor */
+    object-fit: cover;
+    border-radius: 15px; /* Bordes más redondeados */
+    margin-bottom: 25px; /* Más espacio */
+}
+
+.ingredient-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: #D988B9;
+    margin: 0;
+    font-size: 1.5em; /* CAMBIADO: Título más grande para equilibrar la imagen */
+}
+
+.ingredient-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: #D988B9;
+    margin: 0;
+}
+
+/* --- Sección del Evento --- */
+.event {
+    background-color: #F7E8EE; /* Rosa un poco más subido */
+    padding: 80px 0;
+    text-align: center;
+}
+
+.event-content {
+    background: white;
+    padding: 50px;
+    border-radius: 20px;
+    display: inline-block;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.event h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3em;
+    color: #B97A95;
+    margin-bottom: 15px;
+}
+
+.event p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.event-date {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #D988B9;
+    border: 2px dashed #D988B9;
+    padding: 15px 30px;
+    display: inline-block;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+#countdown {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #4A4A4A;
+}
+
+/* --- Sección de Galería --- */
+.gallery {
+    padding: 80px 0;
+}
+
+.gallery h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3em;
+    color: #B97A95;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #D988B9;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* --- Animaciones --- */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animación de revelado al hacer scroll */
+.reveal {
+    position: relative;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: 1s all ease;
+}
+
+.reveal.active {
+    transform: translateY(0);
+    opacity: 1;
+}
